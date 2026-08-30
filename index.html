@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Star Software</title>
+  <meta name="description" content="New Star Software Ltd is a UK software company building high-quality software products for business and personal use." />
+  <link rel="canonical" href="https://newstarsoft.co.uk/" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0f1f" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="New Star Software" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content="New Star Software" />
+  <meta property="og:description" content="A UK software company building high-quality software products for business and personal use." />
+  <meta property="og:url" content="https://newstarsoft.co.uk/" />
+  <meta property="og:image" content="https://newstarsoft.co.uk/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="New Star Software - software built to be genuinely good." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Star Software" />
+  <meta name="twitter:description" content="A UK software company building high-quality software products for business and personal use." />
+  <meta name="twitter:image" content="https://newstarsoft.co.uk/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="New Star Software - software built to be genuinely good." />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---- Theme (Midnight) -------------------------------------------
+       Every colour, font, gradient and radius on the site is driven by
+       the custom properties below - change the look here, not in the
+       rules that follow. Shares the product sites' editorial typography
+       and radius scale, with the surfaces inverted to night-sky navy. */
+    :root {
+      --color-primary: #7c93ff;
+      --color-bg: #0a0f1f;
+      --color-surface: #101731;
+      --color-text: #e9edfb;
+      --color-text-muted: #98a3c4;
+      --color-border: #212b4d;
+      --border-active: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+      --shadow-color: 2, 5, 16; /* base RGB for soft drop-shadows */
+
+      /* lit from two points above the fold */
+      --gradient-hero: radial-gradient(1100px 620px at 80% -12%, rgba(139, 92, 246, 0.28), transparent 62%),
+        radial-gradient(900px 520px at 2% 2%, rgba(95, 124, 255, 0.22), transparent 58%);
+      --gradient-brand: linear-gradient(135deg, #5f7cff 0%, #8b5cf6 100%);
+
+      --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      /* corner-radius scale, shared with the product sites */
+      --radius-xs: 0.3rem;   /* focus rings */
+      --radius-tile: 0.7rem; /* icon tiles */
+      --radius-lg: 1rem;     /* cards */
+    }
+
+    /* ---- Reset / base ----------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font: 1.0625rem/1.65 var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0 0 0.5em;
+    }
+    h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); }
+    /* card headings sit at h2 in the outline but read at h3's size */
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-xs);
+    }
+    /* off-screen until tabbed to - the first stop for keyboard users */
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+      background: var(--color-surface);
+      border: 1px solid var(--border-active);
+      border-radius: var(--radius-xs);
+      color: var(--color-text);
+      text-decoration: none;
+      transform: translateY(-250%);
+    }
+    .skip-link:focus { transform: none; }
+
+    /* everything that reads as secondary copy */
+    .hero__sub, .card p, .values li,
+    .site-footer__registered, .site-footer__legal { color: var(--color-text-muted); }
+
+    /* ---- Layout ------------------------------------------------------ */
+    .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 1.5rem; }
+    /* the measure the page actually reads at: the hero, the value list and
+       the header/footer lockups all line up on these edges */
+    .container--narrow, .hero__inner, .values { max-width: 760px; margin-inline: auto; }
+    .section { padding-block: clamp(3rem, 6vw, 5rem); }
+    .section--surface { background: var(--color-surface); border-block: 1px solid var(--color-border); }
+    .section__head { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; }
+    /* the head's last block owns the gap to the content below it */
+    .section__head > :last-child { margin-bottom: 0; }
+
+    /* ---- Header ------------------------------------------------------ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    /* the bar carries the brand lockup alone */
+    .site-header__inner { display: flex; align-items: center; height: 72px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.2; /* tight leading so the lockup boxes to its own text */
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+    .brand__mark { width: 32px; height: 32px; flex: none; }
+    /* wordmark + slogan stacked; tight leading keeps the header at 72px */
+    .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand__tagline {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.6rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      margin-top: 0.22rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ---- Hero -------------------------------------------------------- */
+    .hero { position: relative; padding-block: clamp(3rem, 5vw, 4rem); overflow: hidden; }
+    /* the lit night sky behind the headline */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-hero);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; }
+    .hero__inner { text-align: center; }
+    /* the one gradient phrase on the page - the brand mark in words */
+    .hero__title em {
+      font-style: normal;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero__sub { font-size: 1.2rem; margin: 0 auto; max-width: 62ch; }
+
+    /* ---- Cards ------------------------------------------------------- */
+    .grid--3 { display: grid; gap: 1.4rem; grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: 0 18px 40px -32px rgba(var(--shadow-color), 0.9);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-active); transform: translateY(-2px); }
+    .card p { margin: 0; }
+    /* square icon tile at the top of a card */
+    .card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-tile);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-brand);
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- Value list (the "how we work" points) ----------------------- */
+    .values { list-style: none; margin-block: 0; padding: 0; display: grid; gap: 1rem; }
+    .values li { position: relative; padding-left: 2rem; }
+    .values li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+    }
+    .values strong { color: var(--color-text); font-weight: 650; }
+
+    /* ---- Footer ------------------------------------------------------ */
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      background: var(--color-surface);
+      padding-block: 1rem 2rem;
+    }
+    /* even 1rem of air above and below the lockup, between the section
+       border above it and the registered-details rule below */
+    .site-footer__brand { display: flex; margin-bottom: 1rem; } /* not inline-flex: no descender gap */
+    /* statutory disclosure - a UK limited company must show its registered
+       number and registered office on its website */
+    .site-footer__registered {
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.5rem;
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+    }
+    /* copyright left, contact right on one line - stacked when the two no
+       longer fit side by side (see the 680px block below) */
+    .site-footer__legal {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    .site-footer__legal a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .site-footer__legal a:hover { color: var(--color-primary); }
+
+    /* ---- Responsive -------------------------------------------------- */
+    /* only two cards in a three-column grid would leave a hole on the
+       right - keep the column width and centre the pair in the row */
+    @media (min-width: 901px) {
+      .grid--3:has(> :last-child:nth-child(2)) {
+        grid-template-columns: repeat(2, calc((100% - 2 * 1.4rem) / 3));
+        justify-content: center;
+      }
+    }
+    @media (max-width: 900px) {
+      .grid--3 { grid-template-columns: repeat(2, 1fr); }
+      /* an odd final card would sit alone in the left column - span the row
+         and centre it at one column's width instead (1.4rem gap) */
+      .grid--3 > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 1.4rem) / 2);
+      }
+    }
+    @media (max-width: 680px) {
+      .grid--3 { grid-template-columns: 1fr; }
+      .grid--3 > :last-child:nth-child(odd) { width: 100%; }
+      .site-footer__legal { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+    /* Windows high-contrast mode drops background images, which would erase
+       the clipped-gradient headline, the bullets and the icon tiles. */
+    @media (forced-colors: active) {
+      .hero__title em {
+        background: none;
+        color: CanvasText;
+        -webkit-text-fill-color: CanvasText;
+      }
+      .values li::before { background: CanvasText; }
+      .card__icon { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+    }
+  </style>
+  <!-- Organization data for search engines - mirrors the statutory
+       disclosure in the footer, keep the two in step. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "New Star Software",
+    "legalName": "New Star Software Ltd",
+    "url": "https://newstarsoft.co.uk/",
+    "logo": "https://newstarsoft.co.uk/assets/apple-touch-icon.png",
+    "image": "https://newstarsoft.co.uk/assets/og-image.png",
+    "description": "New Star Software Ltd is a UK software company building high-quality software products for business and personal use.",
+    "email": "hello@newstarsoft.co.uk",
+    "identifier": "17375806",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Cart House, 2 Copley Hill Business Park, Cambridge Road, Babraham",
+      "addressLocality": "Cambridge",
+      "postalCode": "CB22 3GN",
+      "addressCountry": "GB"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header">
+    <div class="container container--narrow site-header__inner">
+      <a class="brand" href="/" aria-label="New Star Software home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" aria-hidden="true" />
+        <span class="brand__text">New Star Software<span class="brand__tagline">Made in the UK</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title">Software built to be <em>genuinely good</em>.</h1>
+        <p class="hero__sub">
+          We create high-quality products for business and personal use.
+          Carefully designed, properly built, and a pleasure to use.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="grid--3">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </span>
+            <h2>Software for business</h2>
+            <p>
+              Tools to make things that little bit easier.
+              Dependable, quick to learn, and respectful of the way you already work.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9Z"/></svg>
+            </span>
+            <h2>Software for people</h2>
+            <p>
+              Software to make your life that little bit better.
+              Simple, dependable software built to work for you, not against you.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <ul class="values" role="list">
+          <li><strong>Clear and honest.</strong> Straightforward pricing that makes sense, no predatory monetization tactics.</li>
+          <li><strong>Your data is yours.</strong> We collect as little as possible and never sell it.</li>
+          <li><strong>Supported by the people who built it.</strong> Our products are backed by the people who wrote them.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="container container--narrow">
+      <div class="site-footer__brand">
+        <a class="brand" href="/" aria-label="New Star Software home">
+          <img class="brand__mark" src="assets/favicon.svg" alt="" aria-hidden="true" />
+          New Star Software
+        </a>
+      </div>
+      <p class="site-footer__registered">
+        New Star Software Ltd is a company registered in England and Wales,
+        company number 17375806. Registered office: Cart House 2 Copley Hill
+        Business Park, Cambridge Road, Babraham, Cambridge, United Kingdom,
+        CB22 3GN.
+      </p>
+      <div class="site-footer__legal">
+        <span>&copy; 2026 New Star Software Ltd.</span>
+        <a href="mailto:hello@newstarsoft.co.uk">hello@newstarsoft.co.uk</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
